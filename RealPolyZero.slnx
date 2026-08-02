@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="RealPolyZero v4/RealPolyZero v4.vcxproj" />
+</Solution>
