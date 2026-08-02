@@ -6,29 +6,29 @@
 [![Precision](https://img.shields.io/badge/precision-float128-green.svg)]()
 
 > **Moderne C++23 Implementierung des ACM Algorithm 493: "Zeros of a Real Polynomial"**  
-> HochprÃ¤zise Berechnung von Nullstellen reeller Polynome mit dem Jenkins-Traub-Algorithmus
+> Hochpräzise Berechnung von Nullstellen reeller Polynome mit dem Jenkins-Traub-Algorithmus
 
 ---
 
-## ðŸ“‹ Inhaltsverzeichnis
+## 📋 Inhaltsverzeichnis
 
-- [Ãœbersicht](#-Ã¼bersicht)
+- [Übersicht](#-übersicht)
 - [Features](#-features)
 - [Kompilierung](#-kompilierung)
 - [Verwendung](#-verwendung)
 - [API-Referenz](#-api-referenz)
 - [Thread-Safety](#-thread-safety)
-- [Numerische StabilitÃ¤t](#-numerische-stabilitÃ¤t)
+- [Numerische Stabilität](#-numerische-stabilität)
 - [Compiler-Vergleich](#-compiler-vergleich)
 - [Testprogramm](#-testprogramm)
-- [EinschrÃ¤nkungen](#-einschrÃ¤nkungen)
+- [Einschränkungen](#-einschränkungen)
 - [Literatur](#-literatur)
 - [Lizenz](#-lizenz)
 - [Versionshistorie](#-versionshistorie)
 
 ---
 
-## ðŸŽ¯ Ãœbersicht
+## 🎯 Übersicht
 
 **RealPolyZero** ist eine moderne C++23 Implementierung des klassischen **Jenkins-Traub-Algorithmus** (ACM Algorithm 493) zur Berechnung aller Nullstellen eines reellen Polynoms.
 
@@ -50,7 +50,7 @@
 Der **Jenkins-Traub-Algorithmus** ist ein dreistufiger numerischer Algorithmus:
 
 1. **No-Shift Process** - Berechnet Sequenz von Polynomen mit speziellen Eigenschaften
-2. **Fixed-Shift Process** - FÃ¼hrt L2 Schritte mit festem Shift durch
+2. **Fixed-Shift Process** - Führt L2 Schritte mit festem Shift durch
 3. **Variable-Shift Process** - Iterative Verfeinerung zur Konvergenz gegen Nullstellen
 
 **Referenz:**  
@@ -60,21 +60,21 @@ SIAM Journal on Numerical Analysis, Vol. 7, No. 4 (1970), pp. 545-566
 
 ---
 
-## âœ¨ Features
+## ✨ Features
 
-- âœ… **HochprÃ¤zise Berechnungen** mit float128 (long double / __float128)
-- âœ… **Reelle und komplexe Nullstellen** werden automatisch erkannt
-- âœ… **Mehrfache Nullstellen** werden korrekt behandelt
-- âœ… **Thread-Safe** - keine globalen verÃ¤nderbaren Variablen
-- âœ… **Moderne C++23 Syntax** mit std::vector
-- âœ… **Umfassende Fehlerbehandlung** mit RÃ¼ckgabewerten
-- âœ… **10 Testbeispiele** fÃ¼r verschiedene Polynomtypen
-- âœ… **Overflow-Vermeidung** durch spezielle Skalierung
-- âœ… **Compiler-FlexibilitÃ¤t** - LLVM, MSVC, GCC
+- ✅ **Hochpräzise Berechnungen** mit float128 (long double / __float128)
+- ✅ **Reelle und komplexe Nullstellen** werden automatisch erkannt
+- ✅ **Mehrfache Nullstellen** werden korrekt behandelt
+- ✅ **Thread-Safe** - keine globalen veränderbaren Variablen
+- ✅ **Moderne C++23 Syntax** mit std::vector
+- ✅ **Umfassende Fehlerbehandlung** mit Rückgabewerten
+- ✅ **10 Testbeispiele** für verschiedene Polynomtypen
+- ✅ **Overflow-Vermeidung** durch spezielle Skalierung
+- ✅ **Compiler-Flexibilität** - LLVM, MSVC, GCC
 
 ---
 
-## ðŸ›  Kompilierung
+## 🛠 Kompilierung
 
 ### Standard-Konfiguration (MSVC/LLVM)
 
@@ -85,10 +85,10 @@ SIAM Journal on Numerical Analysis, Vol. 7, No. 4 (1970), pp. 545-566
 # Toolset: LLVM (clang-cl)
 ```
 
-### Alternative: GCC (fÃ¼r maximale PrÃ¤zision)
+### Alternative: GCC (für maximale Präzision)
 
 ```bash
-# Ã„nderung in RealPolyZeroDef.h erforderlich:
+# Änderung in RealPolyZeroDef.h erforderlich:
 #ifdef __GNUC__
   typedef __float128  float128;
 #else
@@ -99,26 +99,26 @@ SIAM Journal on Numerical Analysis, Vol. 7, No. 4 (1970), pp. 545-566
 g++ -std=c++23 -O3 -march=native RealPolyZero.cpp -lquadmath -o RealPolyZero
 ```
 
-### âš ï¸ Compiler-PrÃ¤zision (KRITISCH!)
+### ⚠️ Compiler-Präzision (KRITISCH!)
 
 | Compiler | float128 Typ | Mantisse | Dezimalstellen | Performance |
 |----------|-------------|----------|----------------|-------------|
-| **MSVC / LLVM** | `long double` (64-bit) | 53 Bit | ~15-16 | âš¡ Schnell (native) |
-| **GCC** | `__float128` (128-bit) | 113 Bit | ~34 | ðŸŒ Langsam (10-100x) |
+| **MSVC / LLVM** | `long double` (64-bit) | 53 Bit | ~15-16 | ⚡ Schnell (native) |
+| **GCC** | `__float128` (128-bit) | 113 Bit | ~34 | 🐌 Langsam (10-100x) |
 
 **MSVC/LLVM:**
-- âœ… Sehr schnell (native Hardware-UnterstÃ¼tzung)
-- âš ï¸ **NUR 64-bit PrÃ¤zision** (long double = double)
+- ✅ Sehr schnell (native Hardware-Unterstützung)
+- ⚠️ **NUR 64-bit Präzision** (long double = double)
 - Empfohlen: Koeffizienten < 1e12, Polynomgrad < 30
 
 **GCC:**
-- âœ… Echte 128-bit Quadruple Precision
-- âš ï¸ 10-100x langsamer (Software-Emulation auf x86/x64)
+- ✅ Echte 128-bit Quadruple Precision
+- ⚠️ 10-100x langsamer (Software-Emulation auf x86/x64)
 - Empfohlen: Koeffizienten < 1e30, Polynomgrad < 80
 
 ---
 
-## ðŸ’» Verwendung
+## 💻 Verwendung
 
 ### Einfaches Beispiel
 
@@ -128,13 +128,13 @@ g++ -std=c++23 -O3 -march=native RealPolyZero.cpp -lquadmath -o RealPolyZero
 #include <iostream>
 
 int main() {
-	// Polynom: xÂ² - x - 6 = (x-3)(x+2)
-	// Erwartete Nullstellen: xâ‚ = 3.0, xâ‚‚ = -2.0
+	// Polynom: x² - x - 6 = (x-3)(x+2)
+	// Erwartete Nullstellen: x₁ = 3.0, x₂ = -2.0
 
 	std::vector<float128> Poly = { 1.0L, -1.0L, -6.0L };
 	uint32 Degree = 2;
 	std::vector<float128> ZeroR(Degree);  // Realteil
-	std::vector<float128> ZeroI(Degree);  // ImaginÃ¤rteil
+	std::vector<float128> ZeroI(Degree);  // Imaginärteil
 
 	bool success = RealPolyZero(Poly, Degree, ZeroR, ZeroI);
 
@@ -154,7 +154,7 @@ int main() {
 ### Koeffizienten-Normalisierung (EMPFOHLEN!)
 
 ```cpp
-// WICHTIG: Bei groÃŸen Koeffizienten immer normalisieren!
+// WICHTIG: Bei großen Koeffizienten immer normalisieren!
 std::vector<float128> Poly = { 1e15L, 2e14L, 3e13L };
 
 // Finde maximalen Koeffizienten
@@ -177,7 +177,7 @@ bool success = RealPolyZero(Poly, Degree, ZeroR, ZeroI);
 
 ---
 
-## ðŸ“š API-Referenz
+## 📚 API-Referenz
 
 ### Hauptfunktion
 
@@ -186,7 +186,7 @@ bool RealPolyZero(
 	const std::vector<float128>& Poly,  // Koeffizienten in absteigender Potenz
 	uint32& Degree,                     // Grad des Polynoms (wird angepasst!)
 	std::vector<float128>& ZeroR,       // Realteil der Nullstellen (Output)
-	std::vector<float128>& ZeroI        // ImaginÃ¤rteil der Nullstellen (Output)
+	std::vector<float128>& ZeroI        // Imaginärteil der Nullstellen (Output)
 );
 ```
 
@@ -197,14 +197,14 @@ bool RealPolyZero(
 | `Poly` | `const vector<float128>&` | Polynomkoeffizienten in **absteigender** Potenzreihenfolge:<br>`Poly[0] * x^n + Poly[1] * x^(n-1) + ... + Poly[n]` |
 | `Degree` | `uint32&` | **Input:** Grad des Polynoms (n)<br>**Output:** Anzahl gefundener Nullstellen (wenn < n) |
 | `ZeroR` | `vector<float128>&` | **Output:** Realteil aller gefundenen Nullstellen |
-| `ZeroI` | `vector<float128>&` | **Output:** ImaginÃ¤rteil aller gefundenen Nullstellen |
+| `ZeroI` | `vector<float128>&` | **Output:** Imaginärteil aller gefundenen Nullstellen |
 
-### RÃ¼ckgabewert
+### Rückgabewert
 
 | Wert | Bedeutung |
 |------|-----------|
-| `true` | âœ… Alle Nullstellen erfolgreich gefunden |
-| `false` | âŒ Fehler aufgetreten:<br>- FÃ¼hrender Koeffizient = 0<br>- Nicht alle Nullstellen konvergiert<br>(In diesem Fall: `Degree` = Anzahl gefundener Nullstellen) |
+| `true` | ✅ Alle Nullstellen erfolgreich gefunden |
+| `false` | ❌ Fehler aufgetreten:<br>- Führender Koeffizient = 0<br>- Nicht alle Nullstellen konvergiert<br>(In diesem Fall: `Degree` = Anzahl gefundener Nullstellen) |
 
 ### Fehlertoleranz
 
@@ -213,19 +213,19 @@ static const float128 ARE = LDBL_EPSILON;  // Additive Fehlergrenze
 static const float128 MRE = LDBL_EPSILON;  // Multiplikative Fehlergrenze
 ```
 
-- **MSVC/LLVM:** `LDBL_EPSILON â‰ˆ 2.22e-16`
-- **GCC:** `LDBL_EPSILON â‰ˆ 1.93e-34`
+- **MSVC/LLVM:** `LDBL_EPSILON ≈ 2.22e-16`
+- **GCC:** `LDBL_EPSILON ≈ 1.93e-34`
 
 ---
 
-## ðŸ”’ Thread-Safety
+## 🔒 Thread-Safety
 
-Die Implementierung ist **vollstÃ¤ndig thread-safe** und kann ohne Synchronisation parallel verwendet werden:
+Die Implementierung ist **vollständig thread-safe** und kann ohne Synchronisation parallel verwendet werden:
 
-### âœ… Thread-Safe weil:
+### ✅ Thread-Safe weil:
 
-- Keine globalen verÃ¤nderbaren Variablen
-- Keine statischen verÃ¤nderbaren Variablen (nur `const`)
+- Keine globalen veränderbaren Variablen
+- Keine statischen veränderbaren Variablen (nur `const`)
 - Alle Berechnungen in lokalen Variablen
 - Context Block (CB-Struktur) wird lokal pro Aufruf erstellt
 - Alle Hilfsfunktionen sind zustandslos (stateless)
@@ -233,7 +233,7 @@ Die Implementierung ist **vollstÃ¤ndig thread-safe** und kann ohne Synchronisa
 ### Parallele Verwendung
 
 ```cpp
-// âœ… SICHER - Jeder Thread hat eigene Vektoren
+// ✅ SICHER - Jeder Thread hat eigene Vektoren
 void thread_func_1() {
 	vector<float128> Poly1 = { 1.0L, -5.0L, 6.0L };
 	uint32 deg1 = 2;
@@ -256,7 +256,7 @@ t2.join();
 ```
 
 ```cpp
-// âŒ NICHT SICHER - Race Condition!
+// ❌ NICHT SICHER - Race Condition!
 vector<float128> SharedZeroR, SharedZeroI;
 
 // Thread 1 und Thread 2 schreiben gleichzeitig in SharedZeroR
@@ -265,50 +265,50 @@ vector<float128> SharedZeroR, SharedZeroI;
 
 ---
 
-## âš ï¸ Numerische StabilitÃ¤t
+## ⚠️ Numerische Stabilität
 
 ### Kritische Situationen
 
-Polynomberechnungen kÃ¶nnen **numerisch instabil** werden bei:
+Polynomberechnungen können **numerisch instabil** werden bei:
 
-#### 1. Sehr groÃŸe Koeffizienten (|Koeff| >> 1e10)
+#### 1. Sehr große Koeffizienten (|Koeff| >> 1e10)
 
 ```cpp
-// âŒ KRITISCH - Numerische InstabilitÃ¤t!
+// ❌ KRITISCH - Numerische Instabilität!
 vector<float128> Poly = { 1e20L, 5e19L, 3e18L };
 
-// âœ… BESSER - Normalisierung
+// ✅ BESSER - Normalisierung
 float128 scale = 1e20L;
 vector<float128> Poly = { 1.0L, 0.5L, 0.03L };  // alles / 1e20
 ```
 
 **Probleme:**
-- Rundungsfehler werden verstÃ¤rkt
+- Rundungsfehler werden verstärkt
 - Overflow-Risiko in Zwischenergebnissen
-- Catastrophic Cancellation (AuslÃ¶schung)
+- Catastrophic Cancellation (Auslöschung)
 
-#### 2. GroÃŸe Unterschiede in Koeffizienten-GrÃ¶ÃŸenordnungen
+#### 2. Große Unterschiede in Koeffizienten-Größenordnungen
 
 ```cpp
-// âŒ KRITISCH - Condition Number schlecht!
+// ❌ KRITISCH - Condition Number schlecht!
 vector<float128> Poly = { 1e20L, 1.0L, 1e-15L };
 ```
 
 **Problem:** Kleine Koeffizienten werden "verschluckt"
 
-#### 3. Hohe Polynomgrade mit groÃŸen Koeffizienten
+#### 3. Hohe Polynomgrade mit großen Koeffizienten
 
 ```cpp
-// âŒ KRITISCH bei MSVC/LLVM - Grad 50 + groÃŸe Koeffizienten
+// ❌ KRITISCH bei MSVC/LLVM - Grad 50 + große Koeffizienten
 vector<float128> Poly(51);  // Grad 50
 Poly[0] = 1e15L;
 ```
 
-**Problem:** Wilkinson-Effekt - kleine Ã„nderungen â†’ groÃŸe Nullstellen-Verschiebung
+**Problem:** Wilkinson-Effekt - kleine Änderungen → große Nullstellen-Verschiebung
 
-### ðŸ›¡ï¸ Empfohlene MaÃŸnahmen
+### 🛡️ Empfohlene Maßnahmen
 
-#### âœ… 1. Koeffizienten-Normalisierung VORHER
+#### ✅ 1. Koeffizienten-Normalisierung VORHER
 
 ```cpp
 float128 max_coeff = *std::max_element(Poly.begin(), Poly.end(), 
@@ -321,7 +321,7 @@ if (std::abs(max_coeff) > 1e12) {  // Bei MSVC/LLVM
 }
 ```
 
-#### âœ… 2. Bereichs-Check implementieren
+#### ✅ 2. Bereichs-Check implementieren
 
 ```cpp
 bool check_stability(const vector<float128>& Poly) {
@@ -334,7 +334,7 @@ bool check_stability(const vector<float128>& Poly) {
 		}
 	}
 
-	// Warnung bei groÃŸem VerhÃ¤ltnis
+	// Warnung bei großem Verhältnis
 	if (max_c / min_c > 1e15) {
 		std::cerr << "Warnung: Ill-conditioned Polynom!\n";
 		return false;
@@ -343,10 +343,10 @@ bool check_stability(const vector<float128>& Poly) {
 }
 ```
 
-#### âœ… 3. Ergebnisse validieren (Residuum-Test)
+#### ✅ 3. Ergebnisse validieren (Residuum-Test)
 
 ```cpp
-// Nach RealPolyZero(): PrÃ¼fe ob P(zero) â‰ˆ 0
+// Nach RealPolyZero(): Prüfe ob P(zero) ≈ 0
 float128 eval_poly(const vector<float128>& Poly, complex128 z) {
 	complex128 result = 0;
 	complex128 z_power = 1;
@@ -357,56 +357,56 @@ float128 eval_poly(const vector<float128>& Poly, complex128 z) {
 	return std::abs(result);
 }
 
-// FÃ¼r jede Nullstelle prÃ¼fen:
+// Für jede Nullstelle prüfen:
 complex128 zero(ZeroR[i], ZeroI[i]);
 float128 residuum = eval_poly(Poly, zero);
 if (residuum > 1e-10) {
-	std::cerr << "Warnung: GroÃŸe Abweichung bei Nullstelle " << i << "\n";
+	std::cerr << "Warnung: Große Abweichung bei Nullstelle " << i << "\n";
 }
 ```
 
-### ðŸ“Š Numerische StabilitÃ¤t - Grenzen
+### 📊 Numerische Stabilität - Grenzen
 
-| Compiler | Max. Koeff | Max. VerhÃ¤ltnis | Max. Grad | LDBL_EPSILON |
+| Compiler | Max. Koeff | Max. Verhältnis | Max. Grad | LDBL_EPSILON |
 |----------|-----------|-----------------|-----------|--------------|
 | **MSVC/LLVM** | < 1e12 | < 1e15 | < 30 | 2.22e-16 |
 | **GCC** | < 1e30 | < 1e25 | < 80 | 1.93e-34 |
 
-âš ï¸ **Numerische StabilitÃ¤t ist NICHT garantiert auÃŸerhalb dieser Grenzen!**
+⚠️ **Numerische Stabilität ist NICHT garantiert außerhalb dieser Grenzen!**
 
 ---
 
-## ðŸ”„ Compiler-Vergleich
+## 🔄 Compiler-Vergleich
 
-### Performance vs. PrÃ¤zision
+### Performance vs. Präzision
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                MSVC/LLVM vs. GCC Vergleich                    â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────────────────────────────────────────────────┐
+│                MSVC/LLVM vs. GCC Vergleich                    │
+└──────────────────────────────────────────────────────────────┘
 
 Beispiel: Polynom Grad 10
 
 MSVC/LLVM (64-bit long double):
-  â€¢ Performance:        ~0.5 ms      âš¡ SCHNELL
-  â€¢ PrÃ¤zision:          15-16 Stellen
-  â€¢ Hardware:           Native x64 SSE2
-  â€¢ Mantisse:           53 Bit
-  â€¢ Empfohlener Grad:   < 30
+  • Performance:        ~0.5 ms      ⚡ SCHNELL
+  • Präzision:          15-16 Stellen
+  • Hardware:           Native x64 SSE2
+  • Mantisse:           53 Bit
+  • Empfohlener Grad:   < 30
 
 GCC (__float128):
-  â€¢ Performance:        ~50 ms       ðŸŒ LANGSAM (100x)
-  â€¢ PrÃ¤zision:          34 Stellen
-  â€¢ Hardware:           Software-Emulation
-  â€¢ Mantisse:           113 Bit
-  â€¢ Empfohlener Grad:   < 80
+  • Performance:        ~50 ms       🐌 LANGSAM (100x)
+  • Präzision:          34 Stellen
+  • Hardware:           Software-Emulation
+  • Mantisse:           113 Bit
+  • Empfohlener Grad:   < 80
 ```
 
 ### Wann welchen Compiler?
 
-#### ðŸš€ MSVC/LLVM - FÃ¼r Geschwindigkeit
+#### 🚀 MSVC/LLVM - Für Geschwindigkeit
 
-**Ideal fÃ¼r:**
+**Ideal für:**
 - Echtzeitanwendungen
 - Viele Polynome (Batch-Processing)
 - Moderate Genauigkeitsanforderungen
@@ -414,28 +414,28 @@ GCC (__float128):
 - Koeffizienten < 1e12
 
 **Limitierungen:**
-- Schlechtere numerische StabilitÃ¤t
-- Mehr Koeffizienten-Normalisierung nÃ¶tig
+- Schlechtere numerische Stabilität
+- Mehr Koeffizienten-Normalisierung nötig
 
-#### ðŸŽ¯ GCC - FÃ¼r maximale Genauigkeit
+#### 🎯 GCC - Für maximale Genauigkeit
 
-**Ideal fÃ¼r:**
+**Ideal für:**
 - Wissenschaftliche Berechnungen
-- HÃ¶chste Genauigkeitsanforderungen
+- Höchste Genauigkeitsanforderungen
 - Ill-conditioned Polynome
 - Mehrfache Nullstellen
-- GroÃŸe Koeffizienten (< 1e30)
+- Große Koeffizienten (< 1e30)
 
 **Limitierungen:**
 - 10-100x langsamer
 - Nur auf x86/x64 (keine Hardware-Beschleunigung)
-- IBM POWER9+ hat native UnterstÃ¼tzung (VSX)
+- IBM POWER9+ hat native Unterstützung (VSX)
 
-### ðŸ’¡ Hybrid-Ansatz (Empfohlen)
+### 💡 Hybrid-Ansatz (Empfohlen)
 
 ```cpp
 bool solve_polynomial(const vector<float128>& Poly, ...) {
-	// Konditionszahl schÃ¤tzen
+	// Konditionszahl schätzen
 	float128 cond_number = estimate_condition_number(Poly);
 
 	if (cond_number < 1e10) {
@@ -443,7 +443,7 @@ bool solve_polynomial(const vector<float128>& Poly, ...) {
 		return RealPolyZero(Poly, ...);
 	} else {
 		// Schlecht konditioniert -> GCC empfohlen
-		std::cerr << "Warnung: Ill-conditioned! Verwende GCC fÃ¼r bessere Genauigkeit.\n";
+		std::cerr << "Warnung: Ill-conditioned! Verwende GCC für bessere Genauigkeit.\n";
 		return RealPolyZero(Poly, ...);
 	}
 }
@@ -451,9 +451,9 @@ bool solve_polynomial(const vector<float128>& Poly, ...) {
 
 ---
 
-## ðŸ§ª Testprogramm
+## 🧪 Testprogramm
 
-Das Projekt enthÃ¤lt **RealPolyZeroTest.cpp** mit **10 vorkonfigurierten Beispielen**:
+Das Projekt enthält **RealPolyZeroTest.cpp** mit **10 vorkonfigurierten Beispielen**:
 
 | Beispiel | Grad | Beschreibung |
 |----------|------|--------------|
@@ -468,50 +468,50 @@ Das Projekt enthÃ¤lt **RealPolyZeroTest.cpp** mit **10 vorkonfigurierten Beisp
 | #9 | 8 | Ein vierfaches konjugiert komplexes Paar |
 | #10 | 10 | Ein einzelnes komplexes + ein vierfaches komplexes |
 
-### Testprogramm ausfÃ¼hren
+### Testprogramm ausführen
 
 ```bash
 # Kompilieren
 cl /std:c++23 /EHsc RealPolyZeroTest.cpp RealPolyZero.cpp
 
-# AusfÃ¼hren
+# Ausführen
 RealPolyZeroTest.exe
 
-# Interaktives MenÃ¼:
+# Interaktives Menü:
 # > Choose polynomial # : 1-10
 ```
 
 ### Verifikation
 
 Das Testprogramm beinhaltet:
-- âœ… Berechnung der Nullstellen
-- âœ… RÃ¼ckrechnung der Polynomkoeffizienten aus Nullstellen
-- âœ… Vergleich mit Original-Koeffizienten
-- âœ… Formatierte Ausgabe
+- ✅ Berechnung der Nullstellen
+- ✅ Rückrechnung der Polynomkoeffizienten aus Nullstellen
+- ✅ Vergleich mit Original-Koeffizienten
+- ✅ Formatierte Ausgabe
 
 ---
 
-## ðŸš§ EinschrÃ¤nkungen
+## 🚧 Einschränkungen
 
 ### 1. Compiler-Anforderungen
 - C++23 Standard erforderlich
 - Getestet: LLVM (clang-cl), MSVC 2026, GCC 13+
 
-### 2. âš ï¸ float128 PrÃ¤zision ist Compiler-abhÃ¤ngig
+### 2. ⚠️ float128 Präzision ist Compiler-abhängig
 
 **MSVC/LLVM (Standard):**
 - `float128 = long double = double` (NUR 64-bit!)
 - Mantisse: 53 Bit (~15-16 Dezimalstellen)
-- âš ï¸ **NICHT** die erwartete 128-bit PrÃ¤zision!
+- ⚠️ **NICHT** die erwartete 128-bit Präzision!
 
 **GCC (Alternative):**
 - `float128 = __float128` (echte 128-bit)
 - Mantisse: 113 Bit (~34 Dezimalstellen)
-- âš ï¸ 10-100x langsamer (Software-Emulation)
+- ⚠️ 10-100x langsamer (Software-Emulation)
 
 ### 3. Hardware-Limitierung
-- Keine native 128-bit Float-UnterstÃ¼tzung in x86/x64 CPUs
-- SSE/AVX/AVX-512 nur fÃ¼r 32/64-bit Floats
+- Keine native 128-bit Float-Unterstützung in x86/x64 CPUs
+- SSE/AVX/AVX-512 nur für 32/64-bit Floats
 - Echte Hardware-Beschleunigung nur: IBM POWER9+ (VSX)
 
 ### 4. Hohe Polynomgrade
@@ -519,18 +519,18 @@ Das Testprogramm beinhaltet:
 **GCC:** Empfohlen Grad < 80
 
 ### 5. Eng beieinander liegende Nullstellen
-- Beispiel: xâ‚=1.0, xâ‚‚=1.0001
+- Beispiel: x₁=1.0, x₂=1.0001
 - Deflation akkumuliert Fehler
 - Bei MSVC/LLVM (64-bit) kritischer als bei GCC
 
-### 6. âš ï¸ Numerische InstabilitÃ¤t
-Siehe [Numerische StabilitÃ¤t](#-numerische-stabilitÃ¤t)
+### 6. ⚠️ Numerische Instabilität
+Siehe [Numerische Stabilität](#-numerische-stabilität)
 
 **Kritische Grenzen:**
-- **MSVC/LLVM:** Koeff > 1e12 oder VerhÃ¤ltnisse > 1e15
-- **GCC:** Koeff > 1e30 oder VerhÃ¤ltnisse > 1e25
+- **MSVC/LLVM:** Koeff > 1e12 oder Verhältnisse > 1e15
+- **GCC:** Koeff > 1e30 oder Verhältnisse > 1e25
 
-**LÃ¶sung:** Koeffizienten-Normalisierung!
+**Lösung:** Koeffizienten-Normalisierung!
 
 ### 7. Keine automatische Konditionszahl-Analyse
 - Benutzer muss selbst auf ill-conditioned Polynome achten
@@ -541,14 +541,14 @@ Siehe [Numerische StabilitÃ¤t](#-numerische-stabilitÃ¤t)
 - Sparse Polynome (viele Nullkoeffizienten) keine Optimierung
 - Keine SIMD-Parallelisierung
 
-### 9. Performance vs. PrÃ¤zision Trade-off
-- MSVC/LLVM: âš¡ Schnell, âš ï¸ begrenzte Genauigkeit
-- GCC: ðŸŽ¯ Hohe Genauigkeit, ðŸŒ sehr langsam
+### 9. Performance vs. Präzision Trade-off
+- MSVC/LLVM: ⚡ Schnell, ⚠️ begrenzte Genauigkeit
+- GCC: 🎯 Hohe Genauigkeit, 🐌 sehr langsam
 - Kein automatischer Hybrid-Modus
 
 ---
 
-## ðŸ“– Literatur
+## 📖 Literatur
 
 ### Original-Publikationen
 
@@ -564,9 +564,9 @@ Communications of the ACM, Vol. 18, No. 1 (January 1975), pp. 12-15
 
 **Original-Implementierung:**  
 Sprache: **FORTRAN IV** (Fortran 4)  
-VerÃ¶ffentlicht: ACM Transactions on Mathematical Software (TOMS), 1975
+Veröffentlicht: ACM Transactions on Mathematical Software (TOMS), 1975
 
-### WeiterfÃ¼hrende Literatur
+### Weiterführende Literatur
 
 **M.A. Jenkins:**  
 *"Algorithm 419: Zeros of a Complex Polynomial"*  
@@ -579,34 +579,34 @@ ISBN: 978-0-444-52730-1
 
 ---
 
-## ðŸ“œ Lizenz
+## 📜 Lizenz
 
 ### Diese C++ Implementierung
 
-**Copyright Â© 2003-2026 Reinulf Zimmer, Meckenheim**  
+**Copyright © 2003-2026 Reinulf Zimmer, Meckenheim**  
 Alle Rechte vorbehalten.
 
 Dieses Projekt ist eine moderne C++23 Neuimplementierung des klassischen ACM Algorithm 493.  
-Der Code wurde komplett neu in C++ geschrieben und ist **NICHT** eine direkte Ãœbersetzung der Original-Fortran-Implementierung.
+Der Code wurde komplett neu in C++ geschrieben und ist **NICHT** eine direkte Übersetzung der Original-Fortran-Implementierung.
 
 ### Original ACM Algorithm 493
 
-**Copyright Â© 1975 Association for Computing Machinery (ACM)**  
+**Copyright © 1975 Association for Computing Machinery (ACM)**  
 Autoren: M.A. Jenkins und J.F. Traub
 
 **ACM Software License (CALGO):**  
 Die Original-Algorithmen der ACM unterliegen der [ACM Software License Policy](https://www.acm.org/publications/policies/).  
-Der Algorithmus wurde fÃ¼r wissenschaftliche und Bildungszwecke verÃ¶ffentlicht.
+Der Algorithmus wurde für wissenschaftliche und Bildungszwecke veröffentlicht.
 
 > *"ACM software is made available for use in research and instruction. ACM does not make any warranty or representation that the operation of the software will be uninterrupted or error-free."*
 
 ### Verwendung
 
-Diese C++ Implementierung darf verwendet werden fÃ¼r:
-- âœ… Wissenschaftliche Forschung
-- âœ… Bildungszwecke
-- âœ… Private Projekte
-- âœ… Kommerzielle Projekte (nach RÃ¼cksprache mit Autor)
+Diese C++ Implementierung darf verwendet werden für:
+- ✅ Wissenschaftliche Forschung
+- ✅ Bildungszwecke
+- ✅ Private Projekte
+- ✅ Kommerzielle Projekte (nach Rücksprache mit Autor)
 
 **Bei Verwendung bitte zitieren:**
 - Diese C++ Implementierung: Reinulf Zimmer (2003-2026)
@@ -615,16 +615,16 @@ Diese C++ Implementierung darf verwendet werden fÃ¼r:
 ### Haftungsausschluss
 
 ```
-DIESE SOFTWARE WIRD "WIE BESEHEN" OHNE JEGLICHE AUSDRÃœCKLICHE ODER
-STILLSCHWEIGENDE GEWÃ„HRLEISTUNG ZUR VERFÃœGUNG GESTELLT.
+DIESE SOFTWARE WIRD "WIE BESEHEN" OHNE JEGLICHE AUSDRÜCKLICHE ODER
+STILLSCHWEIGENDE GEWÄHRLEISTUNG ZUR VERFÜGUNG GESTELLT.
 
-IN KEINEM FALL HAFTET DER AUTOR FÃœR DIREKTE, INDIREKTE, ZUFÃ„LLIGE,
-BESONDERE, EXEMPLARISCHE ODER FOLGESCHÃ„DEN.
+IN KEINEM FALL HAFTET DER AUTOR FÜR DIREKTE, INDIREKTE, ZUFÄLLIGE,
+BESONDERE, EXEMPLARISCHE ODER FOLGESCHÄDEN.
 ```
 
 ### Open Source Lizenz (Vorschlag)
 
-FÃ¼r GitHub Public Release wird eine der folgenden Lizenzen empfohlen:
+Für GitHub Public Release wird eine der folgenden Lizenzen empfohlen:
 - [MIT License](https://choosealicense.com/licenses/mit/) (sehr permissiv)
 - [Apache License 2.0](https://choosealicense.com/licenses/apache-2.0/) (mit Patent-Schutz)
 - [GNU GPL v3](https://choosealicense.com/licenses/gpl-3.0/) (Copyleft)
@@ -632,63 +632,63 @@ FÃ¼r GitHub Public Release wird eine der folgenden Lizenzen empfohlen:
 
 ---
 
-## ðŸ“… Versionshistorie
+## 📅 Versionshistorie
 
 ### Version 4.0 - Juli 2026 (Current)
-- âœ¨ Migration zu LLVM (clang-cl) Compiler
-- âœ¨ Aktualisierung auf C++23 Standard (/std:c++23)
-- âœ¨ VollstÃ¤ndige float128 PrÃ¤zision
-- ðŸ“ Umfassende Dokumentation (ReadMe.txt + README.md)
-- ðŸ”’ Thread-Safety verifiziert und dokumentiert
+- ✨ Migration zu LLVM (clang-cl) Compiler
+- ✨ Aktualisierung auf C++23 Standard (/std:c++23)
+- ✨ Vollständige float128 Präzision
+- 📝 Umfassende Dokumentation (ReadMe.txt + README.md)
+- 🔒 Thread-Safety verifiziert und dokumentiert
 
 ### Version 3.0 - Juni 2026
-- ðŸ”§ Weitere Optimierungen und Verbesserungen
-- ðŸ› Bug-Fixes
+- 🔧 Weitere Optimierungen und Verbesserungen
+- 🐛 Bug-Fixes
 
-### Version 2.0 - MÃ¤rz 2026
-- ðŸ”„ Aktualisierung fÃ¼r moderne C++-Standards
-- ðŸš€ Performance-Verbesserungen
+### Version 2.0 - März 2026
+- 🔄 Aktualisierung für moderne C++-Standards
+- 🚀 Performance-Verbesserungen
 
 ### Version 1.0 - Oktober 2003
-- ðŸŽ‰ Erste Implementierung des Jenkins-Traub-Algorithmus
-- ðŸ“š Basierend auf ACM Algorithm 493 (1975)
+- 🎉 Erste Implementierung des Jenkins-Traub-Algorithmus
+- 📚 Basierend auf ACM Algorithm 493 (1975)
 
 ---
 
-## ðŸ‘¤ Autor
+## 👤 Autor
 
 **Reinulf Zimmer**  
 Meckenheim, Deutschland
 
-ðŸ“§ Kontakt: [Ãœber GitHub Issues](../../issues)
+📧 Kontakt: [Über GitHub Issues](../../issues)
 
 ---
 
-## ðŸ¤ BeitrÃ¤ge
+## 🤝 Beiträge
 
-BeitrÃ¤ge sind willkommen! Bitte Ã¶ffnen Sie ein Issue oder Pull Request.
+Beiträge sind willkommen! Bitte öffnen Sie ein Issue oder Pull Request.
 
 **Interessante Erweiterungen:**
 - [ ] Automatische Koeffizienten-Normalisierung
-- [ ] Konditionszahl-SchÃ¤tzung
-- [ ] Hybrid-Modus (MSVC fÃ¼r schnelle, GCC fÃ¼r genaue Berechnungen)
+- [ ] Konditionszahl-Schätzung
+- [ ] Hybrid-Modus (MSVC für schnelle, GCC für genaue Berechnungen)
 - [ ] SIMD-Optimierungen (AVX/AVX-512)
 - [ ] Python/Julia Bindings
 - [ ] Benchmark-Suite
 
 ---
 
-## â­ Danksagungen
+## ⭐ Danksagungen
 
 - **M.A. Jenkins & J.F. Traub** - Original-Algorithmus (1970/1975)
-- **ACM** - VerÃ¶ffentlichung als CALGO Algorithm 493
+- **ACM** - Veröffentlichung als CALGO Algorithm 493
 - **Numerische Mathematik Community** - Jahrzehnte der Forschung
 
 ---
 
 <div align="center">
 
-**Made with â¤ï¸ in Meckenheim**
+**Made with ❤️ in Meckenheim**
 
 [![Star this repository](https://img.shields.io/github/stars/flunier-debug/Polynom-v4?style=social)](https://github.com/flunier-debug/Polynom-v4)
 
